@@ -229,6 +229,8 @@ a.portfolio-journal:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(
 .conference-section{background:#f4f5f0}
 .funding-section{background:#f4f5f0;border-top:1px solid #dfe5dc}
 .funding-summary{font-size:12px;line-height:1.8;color:#42796e;margin:0 0 18px}
+.funding-monitor-health{font-size:.875rem;line-height:1.8;color:#42695e;background:#edf4ee;border-left:3px solid #6f9d87;padding:14px 16px;margin:0 0 20px}.funding-monitor-health.is-warning{background:#faf2df;border-color:#b38a47;color:#735929}
+.funding-deadline{display:flex;flex-direction:column;gap:5px;padding:15px 16px;margin:0 0 16px;background:#f1f6f1;border-left:3px solid #789b84;font-size:.875rem;line-height:1.6;color:#466859}.funding-deadline strong{font-size:1.125rem;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.funding-deadline.is-urgent{background:#faf1dd;border-color:#b6873c;color:#805b22}.funding-deadline.is-closed{background:#f1f2ef;border-color:#bdc6bb;color:#71806e}.funding-card p.funding-check{font-size:12px;color:#748478}
 .funding-principles{display:grid;grid-template-columns:1fr 1fr;border:1px solid #dce4d8;background:#fbfcf8;margin-bottom:24px}
 .funding-principles p{font-size:11px;line-height:1.9;color:#657d72;padding:18px 20px;margin:0}.funding-principles p+p{border-left:1px solid #dce4d8}
 .funding-controls{align-items:flex-end}.funding-search-label{flex:1;min-width:160px!important}.funding-controls input{height:38px;min-width:0;border:1px solid #ccdcd4;background:#fff;padding:9px 12px;color:#234d57;font:inherit;font-size:12px}

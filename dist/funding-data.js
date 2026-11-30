@@ -1,7 +1,7 @@
 window.BAOXUAN_FUNDING={
   "schemaVersion": 1,
   "curatedDate": "2026-11-18",
-  "generatedAt": "2026-11-18T07:26:46.782Z",
+  "generatedAt": "2026-11-30T07:00:47.330Z",
   "sources": {
     "a2026": "https://www.chinapostdoctor.org.cn/prod-api/profile/info/fujian/20260203/c3982a22-6513-40f5-94ee-0727d912c0fe.pdf",
     "bc2026": "https://www.chinapostdoctor.org.cn/prod-api/profile/info/fujian/20260203/bd1819d7-e875-48e5-9667-9c6b5ebf169b.pdf",
@@ -30,7 +30,9 @@ window.BAOXUAN_FUNDING={
     "ncepu": "https://laps.ncepu.edu.cn/zxdt/tzgg/2a5b796366a64fee9f1c223811fb7912.htm",
     "nimteMarine": "https://marinelab.nimte.cas.cn/news/notice/202603/t20260325_827993.html",
     "nimteInterface": "https://marinelab.nimte.cas.cn/news/notice/202606/t20260602_840372.html",
-    "nuaa": "https://skl.nuaa.edu.cn/2026/0905/c4738a409560/page.htm"
+    "nuaa": "https://skl.nuaa.edu.cn/2026/0905/c4738a409560/page.htm",
+    "offshoreWind2026": "https://www.xemc.com.cn/portal/article/index/id/1630/cid/23.html",
+    "offshoreWindCalls": "https://www.xemc.com.cn/portal/list/index/id/23.html"
   },
   "programs": [
     {
@@ -149,7 +151,8 @@ window.BAOXUAN_FUNDING={
         "nsfc2026",
         "nsfcYouth",
         "nsfcLimits"
-      ]
+      ],
+      "deadlineAt": "2026-03-20T16:00:00+08:00"
     },
     {
       "id": "nsfc-general",
@@ -174,7 +177,8 @@ window.BAOXUAN_FUNDING={
         "nsfc2026",
         "nsfcRules",
         "nsfcLimits"
-      ]
+      ],
+      "deadlineAt": "2026-03-20T16:00:00+08:00"
     },
     {
       "id": "zj-nsf",
@@ -199,7 +203,10 @@ window.BAOXUAN_FUNDING={
         "zjnsf2027",
         "zjnsfGuide",
         "zjnsfRules"
-      ]
+      ],
+      "deadlineAt": "2026-08-24T17:30:00+08:00",
+      "deadlineLabelZh": "单位推荐提交截止 · 北京时间",
+      "deadlineLabelEn": "Host nomination deadline · China time"
     },
     {
       "id": "zj-postdoc-merit",
@@ -399,7 +406,8 @@ window.BAOXUAN_FUNDING={
       "prepareEn": "Not an unconditional immediate-entry scheme; check the combined two-project local limit and avoid duplicate research content.",
       "sourceKeys": [
         "nbNsf"
-      ]
+      ],
+      "deadlineAt": "2026-09-25T23:59:00+08:00"
     },
     {
       "id": "nb-public-interest",
@@ -422,6 +430,31 @@ window.BAOXUAN_FUNDING={
       "prepareEn": "Applied blade monitoring or engineering safety must demonstrate public/sector benefit; pure fundamental mechanics is not automatically in scope.",
       "sourceKeys": [
         "nbPublic"
+      ],
+      "deadlineAt": "2026-08-14T17:30:00+08:00"
+    },
+    {
+      "id": "offshore-wind-open",
+      "category": "open",
+      "nameZh": "海上风力发电装备与风能高效利用全国重点实验室开放课题（2026）",
+      "nameEn": "State Key Laboratory of Offshore Wind Power Equipment and Efficient Wind Energy Utilization, 2026 Open Call",
+      "versionZh": "湘电官网2026年11月25日指南；本项目资料核验2026年11月30日",
+      "versionEn": "Official XEMC call of 25 November 2026; reviewed 30 November 2026",
+      "amountZh": "计划20项；每项不高于20万元；原则上不超过2年",
+      "amountEn": "20 planned awards; up to CNY 200,000 each; normally no more than 2 years",
+      "fundType": "research",
+      "start": "2026-11-25",
+      "deadline": "2026-12-24",
+      "checkedDate": "2026-11-30",
+      "windowNoteZh": "2026年12月24日截止，指南未注明具体时刻，也未分列纸质与电子材料的时点；提交2026年度申请书及电子版，材料和送达要求向实验室核实。",
+      "windowNoteEn": "Deadline 24 December 2026; no time of day or separate paper/electronic deadline is specified. Submit the 2026 application and electronic version; confirm material and delivery requirements with the lab.",
+      "eligibilityZh": "面向湖南兴蓝风电有限公司、湘潭电机股份有限公司、湖南大学三家依托单位以外的相关研究人员；原则上须博士学位或高级及以上职称，特殊情况由实验室主任审定。",
+      "eligibilityEn": "For relevant researchers outside the three host institutions: Hunan Xinglan Wind Power, Xiangtan Electric Manufacturing and Hunan University. Normally a PhD or senior professional title is required; exceptions need lab-director approval.",
+      "prepareZh": "可对接大型风机关键材料与核心部件、仿真设计与试验验证、参数测量、健康预测及灾害环境适应性。2026指南规定获批后由实验室指定固定合作人，申请书无需填写；成果共享、署名和资助标注须按协议执行。本通知未明确与其他基金互斥或限项，不作自行推定。",
+      "prepareEn": "Relevant topics include key materials/components, simulation and experimental validation, parameter measurement, health prediction and severe-environment adaptation. In the 2026 call the lab assigns its permanent collaborator after an award; applicants need not fill this person in. Confirm output sharing, authorship and funding acknowledgements in the agreement. The call does not specify cross-fund exclusions or application limits.",
+      "sourceKeys": [
+        "offshoreWind2026",
+        "offshoreWindCalls"
       ]
     },
     {
@@ -444,7 +477,9 @@ window.BAOXUAN_FUNDING={
       "prepareEn": "Fluid–structure interaction, vibration and marine renewables are relevant; secure a collaborator, output agreement and institutional signatures early.",
       "sourceKeys": [
         "sjtuOcean"
-      ]
+      ],
+      "deadlineLabelZh": "纸质材料送达截止",
+      "deadlineLabelEn": "Hard-copy arrival deadline"
     },
     {
       "id": "buct-open",
@@ -714,7 +749,7 @@ window.BAOXUAN_FUNDING={
       "url": "https://hr.zju.edu.cn/postdoctor/",
       "kind": "index",
       "keywords": "博士后|博新|国资|基金|资助",
-      "lastAttempt": "2026-11-18T07:26:45.936Z",
+      "lastAttempt": "2026-11-30T07:00:39.148Z",
       "seenLinks": [
         "https://hr.zju.edu.cn/postdoctor/2026/1113/c29114a3227273/page.htm",
         "https://hr.zju.edu.cn/postdoctor/2026/0911/c29114a3201317/page.htm",
@@ -733,7 +768,7 @@ window.BAOXUAN_FUNDING={
         "https://hr.zju.edu.cn/_upload/article/files/3a/29/059733d6403e98fa34f7c413bbb4/809e448e-5e22-4bd7-9e73-4b446dede4f7.pdf"
       ],
       "lastHash": "69bbf95da4ac11fb661cc1f2db18feda5e51fb63d0cb55046b2f14e34004de52",
-      "lastSuccess": "2026-11-18T07:26:45.986Z",
+      "lastSuccess": "2026-11-30T07:00:39.199Z",
       "lastStatus": "ok"
     },
     {
@@ -742,18 +777,45 @@ window.BAOXUAN_FUNDING={
       "url": "https://www.nsfc.gov.cn/",
       "kind": "index",
       "keywords": "申请|指南|青年科学基金|面上|通告",
-      "lastAttempt": "2026-11-18T07:26:45.938Z",
+      "lastAttempt": "2026-11-30T07:00:39.151Z",
       "lastStatus": "unavailable",
-      "lastError": "fetch failed"
+      "lastError": "fetch failed",
+      "lastHash": "4153b4277c383c0cb9c5dd6a990e72f3a4b8a59c5358bb28f005525d7af690c6",
+      "seenLinks": [
+        "https://www.nsfc.gov.cn/p1/3381/2822/141011.html",
+        "https://www.nsfc.gov.cn/p1/3381/2822/146000.html",
+        "https://www.nsfc.gov.cn/p1/3381/2822/145998.html",
+        "https://www.nsfc.gov.cn/p1/3381/2822/145161.html",
+        "https://www.nsfc.gov.cn/p1/2931/3971/3972/qy2026.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/99667.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/142831.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/145508.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/145137.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/144767.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/144015.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/143869.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/143730.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/143611.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/143182.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/143180.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/143178.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/143176.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/143174.html",
+        "https://www.nsfc.gov.cn/p1/3381/2824/143120.html",
+        "https://www.nsfc.gov.cn/p1/3381/2822/122579.html",
+        "https://www.nsfc.gov.cn/u/cms/www/202601/190844586k0w.pdf",
+        "https://www.nsfc.gov.cn/p1/2931/3971/4002/gjzrkxjjsqdm2026.html"
+      ],
+      "lastSuccess": "2026-11-23T09:09:33.309Z"
     },
     {
       "id": "zjnsf-notice",
       "name": "浙江省基金已核验申报通知",
       "url": "https://kjt.zj.gov.cn/col/col1229225203/art/2026/art_7972d7eb132a44659f4564979e90bd0c.html",
       "kind": "notice",
-      "lastAttempt": "2026-11-18T07:26:45.938Z",
+      "lastAttempt": "2026-11-30T07:00:39.151Z",
       "lastHash": "435df3829a2a99b908dab78545c890082f77e3a0661416bd96b56455d00fdb0e",
-      "lastSuccess": "2026-11-18T07:26:46.099Z",
+      "lastSuccess": "2026-11-30T07:00:39.324Z",
       "lastStatus": "ok"
     },
     {
@@ -762,9 +824,9 @@ window.BAOXUAN_FUNDING={
       "url": "https://qf.ningbo.gov.cn/qykj/projectDetail/52618",
       "fetchUrl": "https://qf.ningbo.gov.cn/yybApi/admPolicyInfoNew/getGateWayPolicyInfoDetailById?policyId=52618",
       "kind": "ningbo-api",
-      "lastAttempt": "2026-11-18T07:26:45.939Z",
+      "lastAttempt": "2026-11-30T07:00:39.152Z",
       "lastHash": "9f9f97445cfbad66b1fc253383f0824aa99974a98d1aec8837e991bac3704c59",
-      "lastSuccess": "2026-11-18T07:26:46.203Z",
+      "lastSuccess": "2026-11-30T07:00:39.377Z",
       "lastStatus": "ok"
     },
     {
@@ -774,7 +836,7 @@ window.BAOXUAN_FUNDING={
       "fetchUrl": "https://kjj.ningbo.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit?parseType=bulidstatic&webId=3445&tplSetId=BOoEDIdy5kSlfjAnspgYX&pageType=column&tagId=%E5%AE%81%E6%B3%A2%E7%A7%91%E6%8A%80%E5%B1%802021%E6%94%B9%E7%89%88_%E5%88%97%E8%A1%A8&pageId=Uew694ldqNvbLaKheRcxx&paramJson=%7B%22pageNo%22%3A1%2C%22pageSize%22%3A12%2C%22search%22%3A%22%22%7D",
       "kind": "index-json",
       "keywords": "自然科学基金|公益性|申报|科技计划",
-      "lastAttempt": "2026-11-18T07:26:46.203Z",
+      "lastAttempt": "2026-11-30T07:00:39.810Z",
       "lastStatus": "ok",
       "seenLinks": [
         "https://kjj.ningbo.gov.cn/tzgg/art/2026/art_d1981871e06a43678bc4a91297a56053.html",
@@ -786,17 +848,17 @@ window.BAOXUAN_FUNDING={
         "https://kjj.ningbo.gov.cn/tzgg/art/2026/art_5e83beafa8c847bd833c19c6e61ef0d1.html",
         "https://kjj.ningbo.gov.cn/tzgg/art/2026/art_9e06222adbb54d2999ecae8d2d70f258.html"
       ],
-      "lastHash": "98b5156503e04f8bfab08ee3fee7ade3fa7416d299a6c516282b355889fc2f16",
-      "lastSuccess": "2026-11-18T07:26:46.518Z"
+      "lastHash": "493f347441c4138dcc2b9fdfd59daa4cacba0ed93b6f4540976fe58a5cb0f1a7",
+      "lastSuccess": "2026-11-30T07:00:40.088Z"
     },
     {
       "id": "sjtu-ocean",
       "name": "海洋工程开放基金通知",
       "url": "https://oe.sjtu.edu.cn/msg.php?id=1336",
       "kind": "notice",
-      "lastAttempt": "2026-11-18T07:26:46.204Z",
+      "lastAttempt": "2026-11-30T07:00:39.811Z",
       "lastHash": "809d0085648727a6abc2f6336c336266b3aee3aefed62514d05c995e2631cf31",
-      "lastSuccess": "2026-11-18T07:26:46.371Z",
+      "lastSuccess": "2026-11-30T07:00:39.990Z",
       "lastStatus": "ok"
     },
     {
@@ -804,9 +866,9 @@ window.BAOXUAN_FUNDING={
       "name": "复合材料开放课题通知",
       "url": "https://oic.buct.edu.cn/2026/1020/c9965a223554/page.htm",
       "kind": "notice",
-      "lastAttempt": "2026-11-18T07:26:46.204Z",
+      "lastAttempt": "2026-11-30T07:00:39.812Z",
       "lastHash": "926f9422e9d3e14178c488110fe93a9f7037095a940e5e177377270831385e8b",
-      "lastSuccess": "2026-11-18T07:26:46.375Z",
+      "lastSuccess": "2026-11-30T07:00:40.029Z",
       "lastStatus": "ok"
     },
     {
@@ -814,7 +876,7 @@ window.BAOXUAN_FUNDING={
       "name": "可再生能源开放基金通知",
       "url": "https://www.giec.ac.cn/tzgg2016/202611/t20261112_8308774.html",
       "kind": "notice",
-      "lastAttempt": "2026-11-18T07:26:46.204Z",
+      "lastAttempt": "2026-11-30T07:00:39.812Z",
       "lastStatus": "unavailable",
       "lastError": "fetch failed"
     },
@@ -823,7 +885,7 @@ window.BAOXUAN_FUNDING={
       "name": "退役器件循环利用开放基金通知",
       "url": "https://www.giec.cas.cn/tzgg2016/202611/t20261112_8308789.html",
       "kind": "notice",
-      "lastAttempt": "2026-11-18T07:26:46.518Z",
+      "lastAttempt": "2026-11-30T07:00:44.221Z",
       "lastStatus": "unavailable",
       "lastError": "fetch failed"
     },
@@ -832,9 +894,9 @@ window.BAOXUAN_FUNDING={
       "name": "新能源电力系统开放基金通知",
       "url": "https://laps.ncepu.edu.cn/zxdt/tzgg/2a5b796366a64fee9f1c223811fb7912.htm",
       "kind": "notice",
-      "lastAttempt": "2026-11-18T07:26:46.519Z",
+      "lastAttempt": "2026-11-30T07:00:44.222Z",
       "lastHash": "7f13b0b44dd3558cfa49b1cdcdbfe5382689d331c82c4b47639cb31c36a4c793",
-      "lastSuccess": "2026-11-18T07:26:46.782Z",
+      "lastSuccess": "2026-11-30T07:00:44.574Z",
       "lastStatus": "ok"
     },
     {
@@ -842,9 +904,33 @@ window.BAOXUAN_FUNDING={
       "name": "海洋关键材料开放基金通知",
       "url": "https://marinelab.nimte.cas.cn/news/notice/202603/t20260325_827993.html",
       "kind": "notice",
-      "lastAttempt": "2026-11-18T07:26:46.520Z",
+      "lastAttempt": "2026-11-30T07:00:44.222Z",
       "lastStatus": "unavailable",
       "lastError": "fetch failed"
+    },
+    {
+      "id": "offshore-wind-call",
+      "name": "海上风电全国重点实验室2026指南",
+      "url": "https://www.xemc.com.cn/portal/article/index/id/1630/cid/23.html",
+      "kind": "notice",
+      "lastAttempt": "2026-11-30T07:00:44.223Z",
+      "lastHash": "ec9244150d9f58eff16b5c3e8c7f207063c69f436cb0a472e4257c9636326052",
+      "lastSuccess": "2026-11-30T07:00:44.620Z",
+      "lastStatus": "ok"
+    },
+    {
+      "id": "offshore-wind-notices",
+      "name": "湘电官网开放课题与后续通知",
+      "url": "https://www.xemc.com.cn/portal/list/index/id/23.html",
+      "kind": "index",
+      "keywords": "开放课题|开放基金|申请指南",
+      "seenLinks": [
+        "https://www.xemc.com.cn/portal/article/index/id/1630/cid/23.html"
+      ],
+      "lastAttempt": "2026-11-30T07:00:47.157Z",
+      "lastHash": "6b4acc452b36db0bf46a4fef0afd6dd76d5206f26f5a87e88e10f5fadf3b374f",
+      "lastSuccess": "2026-11-30T07:00:47.330Z",
+      "lastStatus": "ok"
     }
   ],
   "updates": [],
@@ -852,6 +938,7 @@ window.BAOXUAN_FUNDING={
     "start": "2027-01-01",
     "end": "2027-12-31",
     "status": "待申报",
-    "checkedDate": "2026-11-18"
-  }
+    "checkedDate": "2026-11-30"
+  },
+  "catalogUpdatedDate": "2026-11-30"
 };

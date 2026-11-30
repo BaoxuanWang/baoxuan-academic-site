@@ -17,6 +17,8 @@ export function mergeMonitoring(current, previous) {
   for (const item of current.monitors) {
     const old = previous.monitors.find(x => x.id === item.id);
     if (!old) continue;
+    if (old.url && old.url !== item.url) continue;
+    if ((Date.parse(item.lastSuccess || '') || 0) > (Date.parse(old.lastSuccess || '') || 0)) continue;
     for (const key of ['lastHash', 'seenLinks', 'lastSuccess', 'hasUnreviewedChange']) if (old[key] != null) item[key] = old[key];
   }
   current.updates = previous.updates || current.updates;
@@ -67,11 +69,25 @@ function addUpdate(data, update) {
   if (!data.updates.some(item => item.key === key)) data.updates.unshift({ ...update, key, detectedDate: dateKey() });
   data.updates = data.updates.slice(0, 60);
 }
+export async function fetchOfficialSource(url) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(18000), headers: { Accept: 'text/html,application/json;q=0.9,*/*;q=0.8', 'User-Agent': 'AcademicFundingMonitor/1.0 (+https://baoxuanwang.github.io/baoxuan-academic-site/)' } });
+      if (response.ok) return response;
+      const error = new Error(`HTTP ${response.status}`);
+      error.retryable = response.status === 429 || response.status >= 500;
+      await response.body?.cancel();
+      throw error;
+    } catch (error) {
+      if (attempt === 1 || error.retryable === false) throw error;
+      await new Promise(resolve => setTimeout(resolve, 500));
+    }
+  }
+}
 export async function checkSource(source, data) {
   source.lastAttempt = new Date().toISOString();
   try {
-    const response = await fetch(source.fetchUrl || source.url, { signal: AbortSignal.timeout(18000) });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const response = await fetchOfficialSource(source.fetchUrl || source.url);
     let content;
     if (source.kind === 'ningbo-api') {
       const result = ningboContent(await response.json()); content = result.text;
