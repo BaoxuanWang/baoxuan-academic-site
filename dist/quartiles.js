@@ -3,6 +3,7 @@ window.BAOXUAN_QUARTILES = {
   'Applied Ocean Research': { cas: 2, jcr: 1, category: '工程技术' },
   'Cold Regions Science and Technology': { cas: 2, jcr: 1, category: '工程技术' },
   'Composite Structures': { cas: 2, jcr: 1, category: '材料科学' },
+  'Computers and Geotechnics': { cas: 1, jcr: 1, category: '工程技术', casSource: 'https://www.letpub.com.cn/index.php?journalid=2015&page=journalapp&view=detail', jcrSource: 'https://www.letpub.com/index.php?journalid=2015&page=journalapp&view=detail' },
   'Energies': { cas: 4, jcr: 3, category: '工程技术', casSource: 'https://www.sci365.cn/journals/energies-19961073/', jcrSource: 'https://www.mdpi.com/journal/energies/stats' },
   'Energy': { cas: 1, jcr: 1, category: '工程技术' },
   'Energy Conversion and Management: X': { cas: 2, jcr: 1, category: '工程技术' },
