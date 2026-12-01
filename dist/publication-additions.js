@@ -1,4 +1,4 @@
-/* Owner-confirmed publications. Metadata follows the publisher's Crossref deposit. */
+/* Owner-confirmed publications. Metadata follows publisher records and Crossref deposits. */
 window.BAOXUAN_CONFIRMED_WORKS=[
   {
     "title": "Strongly coupled co-simulation framework for integrated offshore wind turbine analysis with high-fidelity soil-structure interaction",
@@ -23,5 +23,19 @@ window.BAOXUAN_CONFIRMED_WORKS=[
     "articleNumber": "107973",
     "authors": ["X.H. Li", "Xu Liang", "Y. Liu", "Baoxuan Wang", "Yue Chen", "F.Y. Sheng", "H. Zhang", "H.Y. Liao", "J.W. Chen"],
     "firstAuthor": false
+  },
+  {
+    "title": "3D failure assessment of wind turbine blades based on full-DLC load envelope and refined load mapping method",
+    "year": "2026",
+    "type": "journal-article",
+    "doi": "10.12989/scs.2026.60.4.01",
+    "journal": "Steel and Composite Structures",
+    "url": "https://doi.org/10.12989/scs.2026.60.4.01",
+    "volume": "60",
+    "issue": "4",
+    "pages": "673–702",
+    "authors": ["Fangyuan Sheng", "Xu Liang", "Baoxuan Wang", "Xiaohan Li", "Hang Zhang", "Yang Liu", "Fu Li", "Zhenyu Wang"],
+    "firstAuthor": false,
+    "source": "https://www.techno-press.org/papers/22242"
   }
 ];

@@ -18,10 +18,11 @@
   let updatedAt = dailySnapshot?.generatedAt ? new Date(dailySnapshot.generatedAt) : null;
   const t = (zh, en) => language === 'zh' ? zh : en;
   const doiKey = (value) => String(value || '').replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '').trim().toLowerCase();
+  const isPublishedWork = (work) => work.type !== 'preprint' && !doiKey(work.doi).startsWith('10.2139/ssrn.');
   function withConfirmedWorks(items) {
-    const merged = new Map(items.map(work => [doiKey(work.doi), work]));
+    const merged = new Map(items.filter(isPublishedWork).map(work => [doiKey(work.doi), work]));
     for (const work of window.BAOXUAN_CONFIRMED_WORKS || []) merged.set(doiKey(work.doi), { ...merged.get(doiKey(work.doi)), ...work });
-    return [...merged.values()].sort((a, b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title));
+    return [...merged.values()].filter(isPublishedWork).sort((a, b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title));
   }
   works = withConfirmedWorks(window.BAOXUAN_WORKS || []);
   const canonicalAuthorName = (value) => {
@@ -89,7 +90,7 @@
       const item = entries.find((entry) => entry.type === 'journal-article') || entries[0];
       const title = item?.title?.title?.value?.trim();
       const doi = item?.['external-ids']?.['external-id']?.find((id) => id['external-id-type']?.toLowerCase() === 'doi')?.['external-id-value'];
-      if (!title || !doi) continue;
+      if (!title || !doi || !isPublishedWork({ type: item.type, doi })) continue;
       const work = { title, year: item['publication-date']?.year?.value || '', type: item.type || '', doi: doiKey(doi), journal: item['journal-title']?.value || '', url: item.url?.value || `https://doi.org/${doiKey(doi)}` };
       const key = title.toLowerCase().replace(/[^a-z0-9]/g, '');
       if (!unique.has(key) || (unique.get(key).type === 'preprint' && work.type !== 'preprint')) unique.set(key, work);
@@ -100,7 +101,6 @@
   function renderPortfolio() {
     const articles = works.filter((work) => work.type === 'journal-article' && work.journal);
     const conferencePapers = works.filter((work) => work.type === 'conference-paper');
-    const preprints = works.filter((work) => work.type === 'preprint');
     const groups = new Map();
     for (const work of articles) groups.set(work.journal, (groups.get(work.journal) || 0) + 1);
     const sci = articles.filter((work) => journals[work.journal]?.wos === 'SCIE').length;
@@ -114,7 +114,6 @@
       [t('发表期刊', 'Journals'), groups.size],
       [t('SCIE 期刊论文', 'SCIE journal articles'), sci],
       [t('会议论文', 'Conference papers'), conferencePapers.length],
-      [t('预印本', 'Preprints'), preprints.length],
       [t('第一作者成果', 'First-author works'), firstAuthor]
     ];
     totals.replaceChildren(...items.map(([label, value]) => {
@@ -234,6 +233,8 @@
         publicationMeta.append(journalLink);
       } else publicationMeta.append(document.createTextNode(work.journal || t('预印本', 'Preprint')));
       if (work.volume) publicationMeta.append(document.createTextNode(` · ${t('卷', 'Vol.')} ${work.volume}`));
+      if (work.issue) publicationMeta.append(document.createTextNode(` · ${t('期', 'Issue')} ${work.issue}`));
+      if (work.pages) publicationMeta.append(document.createTextNode(` · ${t('页', 'pp.')} ${work.pages}`));
       if (work.articleNumber) publicationMeta.append(document.createTextNode(` · ${t('文章号', 'Article')} ${work.articleNumber}`));
       publicationMeta.append(document.createTextNode(` · DOI: ${work.doi}`));
       body.append(heading);

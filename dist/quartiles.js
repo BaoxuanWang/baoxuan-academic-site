@@ -1,4 +1,5 @@
 window.BAOXUAN_QUARTILES = {
+  'Steel and Composite Structures': { cas: 3, jcr: 2, category: '工程技术', casSource: 'https://www.sci365.cn/journals/steel-and-composite-structures-12299367/', jcrSource: 'https://www.sci365.cn/journals/steel-and-composite-structures-12299367/' },
   'Aerospace Science and Technology': { cas: 1, jcr: 1, category: '工程技术' },
   'Applied Ocean Research': { cas: 2, jcr: 1, category: '工程技术' },
   'Cold Regions Science and Technology': { cas: 2, jcr: 1, category: '工程技术' },

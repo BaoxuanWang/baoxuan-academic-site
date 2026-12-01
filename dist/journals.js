@@ -1,4 +1,5 @@
 window.BAOXUAN_JOURNALS = {
+  "Steel and Composite Structures": { impactFactor: 3.2, xinrui: "3", wos: "SCIE", ei: false, source: "https://www.techno-press.org/journals/scs", homepage: "https://www.techno-press.org/journals/scs", publisher: "Techno-Press", issn: "1229-9367", eissn: "1598-6233", checkedDate: "2026-12-01" },
   "Advances in Wind Engineering": { impactFactor: null, xinrui: null, wos: null, ei: true, source: "https://www.keaipublishing.com/en/journals/advances-in-wind-engineering/news/call-for-applications-2nd-early-career-editorial-board-of-advances-in-wind-engineering/", homepage: "https://www.keaipublishing.com/en/journals/advances-in-wind-engineering/", publisher: "KeAi", issn: "2950-6018", checkedDate: "2026-11-30" },
   "Aerospace Science and Technology": { impactFactor: 6.4, xinrui: "2", wos: "SCIE", ei: false, source: "https://www.sci365.cn/journals/aerospace-science-and-technology-12709638/", homepage: "https://www.sciencedirect.com/journal/aerospace-science-and-technology", publisher: "Elsevier" },
   "Applied Ocean Research": { impactFactor: 5.1, xinrui: "2", wos: "SCIE", ei: false, source: "https://www.sci365.cn/journals/applied-ocean-research-01411187/", homepage: "https://www.sciencedirect.com/journal/applied-ocean-research", publisher: "Elsevier" },
@@ -36,6 +37,7 @@ Object.assign(window.BAOXUAN_JOURNALS, {
 });
 
 const BAOXUAN_JOURNAL_COVERS = {
+  "Steel and Composite Structures": "steel-composite-structures.jpg",
   "Advances in Wind Engineering": "advances-wind-engineering.jpg",
   "Aerospace Science and Technology": "aerospace-science-technology.jpeg",
   "Applied Ocean Research": "applied-ocean-research.jpeg",
@@ -67,6 +69,7 @@ const BAOXUAN_JOURNAL_COVERS = {
 };
 
 const BAOXUAN_LETPUB_NAMES = {
+  "Steel and Composite Structures": "STEEL AND COMPOSITE STRUCTURES",
   "Aerospace Science and Technology": "AEROSPACE SCIENCE AND TECHNOLOGY",
   "Applied Ocean Research": "APPLIED OCEAN RESEARCH",
   "Cold Regions Science and Technology": "COLD REGIONS SCIENCE AND TECHNOLOGY",

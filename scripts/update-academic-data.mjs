@@ -21,6 +21,8 @@ function doiKey(value = '') {
   return String(value).trim().toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '').replace(/^doi:\s*/, '');
 }
 
+const isPublishedWork = (work) => work.type !== 'preprint' && !doiKey(work.doi).startsWith('10.2139/ssrn.');
+
 function normalizeName(value = '') {
   return String(value).normalize('NFKD').toLowerCase().replace(/[^a-z]/g, '');
 }
@@ -52,7 +54,7 @@ function fromOrcid(data) {
     const item = entries.find((entry) => entry.type === 'journal-article') || entries[0];
     const title = item?.title?.title?.value?.trim();
     const doi = item?.['external-ids']?.['external-id']?.find((id) => id['external-id-type']?.toLowerCase() === 'doi')?.['external-id-value'];
-    if (!title || !doi) continue;
+    if (!title || !doi || !isPublishedWork({ type: item.type, doi })) continue;
     const work = {
       title,
       year: item['publication-date']?.year?.value || '',
@@ -127,7 +129,7 @@ const orcidData = await getJson(`https://pub.orcid.org/v3.0/${orcidId}/works`, {
 const works = fromOrcid(orcidData);
 const additionsText = await readFile(resolve('dist/publication-additions.js'), 'utf8');
 const confirmedWorks = JSON.parse(additionsText.match(/window\.BAOXUAN_CONFIRMED_WORKS\s*=\s*(\[[\s\S]*\]);?\s*$/)[1]);
-for (const confirmed of confirmedWorks) {
+for (const confirmed of confirmedWorks.filter(isPublishedWork)) {
   const existing = works.findIndex(work => doiKey(work.doi) === doiKey(confirmed.doi));
   if (existing < 0) works.push(confirmed);
   else works[existing] = { ...works[existing], ...confirmed };
