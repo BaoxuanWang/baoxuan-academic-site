@@ -73,6 +73,21 @@
     return cover;
   }
 
+  function conferenceLogo(work) {
+    if (work.type !== 'conference-paper' || !/^10\.1115\/omae\d{4}-/i.test(doiKey(work.doi))) return null;
+    const logo = el('a', 'journal-cover conference-logo');
+    logo.href = 'https://omae.secure-platform.com/a';
+    logo.target = '_blank'; logo.rel = 'noopener noreferrer';
+    logo.setAttribute('aria-label', t('打开 ASME OMAE 会议官网', 'Open the ASME OMAE conference website'));
+    const image = el('img');
+    image.src = './assets/conferences/omae-logo.jpg';
+    image.alt = t('ASME OMAE 会议标识', 'ASME OMAE conference logo');
+    image.width = 220; image.height = 220;
+    image.loading = 'lazy'; image.decoding = 'async';
+    logo.append(image);
+    return logo;
+  }
+
   function renderScholar() {
     const has = (value) => value != null && Number.isFinite(Number(value)) && Number(value) >= 0;
     document.getElementById('scholar-citations-total').textContent = has(scholar.citations) ? number(scholar.citations) : '—';
@@ -214,7 +229,7 @@
     for (const work of visible) {
       const article = el('article', 'publication');
       const journal = journals[work.journal];
-      const cover = journalCover(work.journal);
+      const cover = work.type === 'conference-paper' ? conferenceLogo(work) : journalCover(work.journal);
       const side = el('div', 'publication-side');
       side.append(el('span', 'publication-year', work.year || '—'));
       if (cover) side.append(cover);

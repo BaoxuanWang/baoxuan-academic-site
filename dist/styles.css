@@ -75,6 +75,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .publication-side{display:flex;flex-direction:column;align-items:flex-start;gap:13px;min-width:0}
 .publication-year{font-family:Georgia,serif;font-size:16px;color:#3c8a87;padding-top:3px}
 .publication-side .journal-cover{width:46px;height:64px}
+.publication .publication-side .conference-logo{height:46px;border-radius:4px}
+@media(max-width:620px){.publication .publication-side .conference-logo{height:38px}}
 .publication h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5;font-weight:400;color:#1c4652;margin:0 0 9px;max-width:780px}
 .publication h3 a{transition:color .2s}
 .publication h3 a:hover{color:#0d8d8d}
