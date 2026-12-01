@@ -268,6 +268,7 @@ a.portfolio-journal:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(
 .submission-journal h4,.submission-issue h4{font:400 18px/1.45 Georgia,"Times New Roman",serif;color:#244c57;margin:0 0 10px;overflow-wrap:anywhere}
 .submission-journal a:hover,.submission-issue a:hover{color:#25837f}
 .submission-metrics{display:flex;flex-wrap:wrap;gap:6px;font-size:9px;color:#587b77;line-height:1.6}.submission-metrics>a,.submission-metrics>span{padding:3px 6px;border:1px solid #e0e9e1;background:#f6f9f5}
+.submission-issue .submission-metrics .submission-rank-primary{font-size:14px;line-height:1.5;color:#2d6459}
 .submission-journal p,.submission-issue p{font-size:11px;line-height:1.9;color:#627e7e;margin:0 0 14px}.submission-journal p strong,.submission-issue p strong{font-weight:600;color:#3b6668}
 .submission-analysis{border-top:1px solid #e6ece6;margin-top:4px;padding-top:12px;font-size:11px;color:#507b77;line-height:1.8}
 .submission-analysis summary{cursor:pointer}.submission-analysis p{margin-top:10px}.submission-analysis>a{border-bottom:1px solid #a7c4b8}

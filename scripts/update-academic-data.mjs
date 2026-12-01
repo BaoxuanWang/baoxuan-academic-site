@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const orcidId = '0000-0001-8802-6800';
@@ -125,15 +125,26 @@ async function citationSnapshot(works) {
 
 const orcidData = await getJson(`https://pub.orcid.org/v3.0/${orcidId}/works`, { Accept: 'application/vnd.orcid+json' });
 const works = fromOrcid(orcidData);
+const additionsText = await readFile(resolve('dist/publication-additions.js'), 'utf8');
+const confirmedWorks = JSON.parse(additionsText.match(/window\.BAOXUAN_CONFIRMED_WORKS\s*=\s*(\[[\s\S]*\]);?\s*$/)[1]);
+for (const confirmed of confirmedWorks) {
+  const existing = works.findIndex(work => doiKey(work.doi) === doiKey(confirmed.doi));
+  if (existing < 0) works.push(confirmed);
+  else works[existing] = { ...works[existing], ...confirmed };
+}
+works.sort((a, b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title));
 if (!works.length) throw new Error('ORCID returned no DOI works');
 const citations = await citationSnapshot(works);
+for (const confirmed of confirmedWorks) {
+  const metadata = citations.works[doiKey(confirmed.doi)];
+  if (metadata) Object.assign(metadata, { authors: confirmed.authors, firstAuthor: confirmed.firstAuthor });
+}
 for (const work of works) {
   const metadata = citations.works[doiKey(work.doi)];
-  work.authors = metadata?.authors || [];
-  work.firstAuthor = Boolean(metadata?.firstAuthor);
+  work.authors = metadata?.authors || work.authors || [];
+  work.firstAuthor = metadata ? Boolean(metadata.firstAuthor) : Boolean(work.firstAuthor);
 }
-const snapshot = { generatedAt: new Date().toISOString(), source: 'ORCID + OpenAlex', ...citations };
+const snapshot = { generatedAt: new Date().toISOString(), source: 'ORCID + Crossref + OpenAlex', ...citations };
 const output = `window.BAOXUAN_WORKS=${JSON.stringify(works)};\nwindow.BAOXUAN_ACADEMIC_SNAPSHOT=${JSON.stringify(snapshot)};\n`;
 await writeFile(target, output, 'utf8');
 console.log(`Wrote ${works.length} works and ${citations.coverage} OpenAlex coverage to ${target}`);
-

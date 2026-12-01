@@ -13,7 +13,13 @@
   const rankControl = document.getElementById('submission-quartile');
   const pastControl = document.getElementById('submission-show-past');
   const chineseIndexControl = document.getElementById('submission-cn-index');
+  const issueRankControl = document.getElementById('submission-issue-rank');
+  function issueRanks(item) {
+    const journal = journals[item.journal] || {}, ranks = quartiles[item.journal] || {};
+    return { cas: item.cas ?? ranks.cas, xinrui: Number(item.xinrui ?? journal.xinrui), casSource: item.casSource || ranks.casSource || journal.source, xinruiSource: item.xinruiSource || 'https://kjc.cdmc.edu.cn/module/download/downfile.jsp?classid=0&filename=77490d1d77c14c02936e1737479be025.xlsx' };
+  }
   function issueState(item) {
+    if (item.trackingOnly && !item.deadline) return { cls: 'pending', label: t('重点跟踪 · 状态待复核', 'Watchlist · status unconfirmed') };
     if (item.closed || (item.deadline && item.deadline < dateKey())) return { cls: 'closed', label: t('已截止', 'Closed'), closed: true };
     if (item.openDate && item.openDate > dateKey()) return { cls: 'pending', label: t('尚未开放', 'Not yet open') };
     if (!item.deadline) return { cls: 'pending', label: t('截止日待核验', 'Deadline unverified') };
@@ -68,28 +74,42 @@
       return card;
     }));
     if (!selectedChinese.length) chineseGrid.append(el('p', 'submission-empty', t('该筛选下暂无推荐中文期刊。', 'No Chinese journals match these filters.')));
-    const selectedIssues = data.issues.filter(item => matches(item, item.jcr) && (pastControl.checked || !issueState(item).closed)).sort((a,b) => String(a.deadline || '9999').localeCompare(String(b.deadline || '9999')));
+    const selectedIssues = data.issues.filter(item => {
+      const ranks = issueRanks(item), rule = issueRankControl.value;
+      const qualifies = rule === 'cas' ? ranks.cas === 1 : rule === 'xinrui' ? ranks.xinrui === 1 : ranks.cas === 1 || ranks.xinrui === 1;
+      return qualifies && (topicControl.value === 'all' || item.topics.includes(topicControl.value)) && (pastControl.checked || !issueState(item).closed);
+    }).sort((a,b) => String(a.deadline || '9999').localeCompare(String(b.deadline || '9999')));
     issueGrid.replaceChildren(...selectedIssues.map(item => {
       const card = el('article', 'submission-issue'); const state = issueState(item);
       const top = el('div', 'submission-issue-top'); top.append(el('span', 'submission-priority', item.journal), el('span', `submission-state is-${state.cls}`, state.label));
       const heading = el('h4'); heading.append(link(item.url, `${item.title} ↗`));
-      const badges = el('div', 'submission-metrics'); badges.append(link(item.rankSource, `JCR Q${item.jcr} · ${item.category}`), el('span', '', item.indexing));
+      const ranks = issueRanks(item), badges = el('div', 'submission-metrics');
+      if (ranks.cas && ranks.casSource) badges.append(link(ranks.casSource, t(`中科院 ${ranks.cas} 区 · ${item.casYear || 2025}`, `CAS ${ranks.cas} · ${item.casYear || 2025}`), 'submission-rank-primary'));
+      if (ranks.xinrui && ranks.xinruiSource) badges.append(link(ranks.xinruiSource, t(`新锐 ${ranks.xinrui} 区 · ${item.xinruiYear || 2026}`, `XinRui ${ranks.xinrui} · ${item.xinruiYear || 2026}`), 'submission-rank-primary'));
+      if (item.jcr) badges.append(link(item.rankSource, `JCR Q${item.jcr} · ${item.category}`));
+      if (item.indexing) badges.append(el('span', '', item.indexing));
       const deadline = el('p', 'submission-deadline', t(`全文截止：${item.deadline || '待公布'}`, `Manuscript deadline: ${item.deadline || 'TBA'}`));
       card.append(top, heading, badges, deadline, el('p', 'submission-scope', copy(item, 'scope')), detail(t('与你的研究契合点：', 'Fit with your work: '), copy(item, 'fit')));
+      if (item.statusNoteZh && (!item.deadline || item.deadline === item.historicalDeadline)) card.append(el('p', 'submission-check', copy(item, 'statusNote')));
+      if (item.adviceZh) {
+        const analysis = el('details', 'submission-analysis'); analysis.append(el('summary', '', t('选题与投稿重点', 'Manuscript strategy')), el('p', '', copy(item, 'advice'))); card.append(analysis);
+      }
       if (item.editors) card.append(el('p', 'submission-editors', t(`客座编辑：${item.editors}`, `Guest editors: ${item.editors}`)));
       const checkText = item.checkedDate
-        ? t(`最近核验：${item.checkedDate} · ${item.sourceStatus === 'cached' ? '官网暂不可核验，保留最近记录' : '官网征稿页'}`, `Last verified: ${item.checkedDate} · ${item.sourceStatus === 'cached' ? 'Source unavailable; retained record' : 'Official call'}`)
+        ? t(`最近依据核验：${item.checkedDate} · ${item.sourceStatus === 'cached' ? '详情页暂不可读取，保留已核依据' : '征稿依据已核验'}`, `Evidence checked: ${item.checkedDate} · ${item.sourceStatus === 'cached' ? 'Detail page unavailable; evidence retained' : 'Call evidence checked'}`)
         : t('已发现官网入口 · 当前征稿状态待核验', 'Official link found · Current call status unverified');
       card.append(el('p', 'submission-check', checkText));
-      const actions = el('div', 'submission-actions'); actions.append(link(item.url, t('查看征稿与投稿入口 ↗', 'Official call & submission ↗')), link(item.journalUrl, t('期刊主页 ↗', 'Journal website ↗'))); card.append(actions); return card;
+      const actions = el('div', 'submission-actions'); actions.append(link(item.url, t('查看征稿与投稿入口', 'Official call & submission')), link(item.journalUrl, t('期刊主页', 'Journal website')));
+      if (item.evidenceUrl && item.evidenceUrl !== item.url) actions.append(link(item.evidenceUrl, t('日期与范围依据', 'Date and scope evidence')));
+      card.append(actions); return card;
     }));
     if (!selected.length) journalGrid.append(el('p', 'submission-empty', t('该筛选下暂无推荐期刊。', 'No journals match these filters.')));
-    if (!selectedIssues.length) issueGrid.append(el('p', 'submission-empty', t('该筛选下暂无未截止的已核验特刊，可查看期刊官网征稿目录。', 'No tracked calls match these filters; check the journal call directories.')));
+    if (!selectedIssues.length) issueGrid.append(el('p', 'submission-empty', t('该筛选下暂无符合中科院／新锐一区口径的未截止记录，可查看上述期刊的官网征稿目录。', 'No unexpired tracked calls meet this CAS/XinRui first-tier filter; check the official journal call directories above.')));
     document.getElementById('submission-count').textContent = t(`${selected.length} 本国际期刊 · ${selectedChinese.length} 本中文期刊 · ${selectedIssues.length} 个特刊`, `${selected.length} international · ${selectedChinese.length} Chinese journals · ${selectedIssues.length} calls`);
     const attempt = data.generatedAt ? new Date(data.generatedAt).toLocaleString(language === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: 'Asia/Shanghai', dateStyle: 'medium', timeStyle: 'short' }) : data.curatedDate;
     document.getElementById('submission-updated').textContent = t(`每日检查已追踪征稿 · 最近检查 ${attempt}`, `Tracked calls checked daily · Last check ${attempt}`);
   }
-  [topicControl, rankControl, pastControl, chineseIndexControl].forEach(control => control.addEventListener('change', render));
+  [topicControl, rankControl, pastControl, chineseIndexControl, issueRankControl].forEach(control => control.addEventListener('change', render));
   document.addEventListener('site:language', event => { language = event.detail.language; render(); });
   render();
 })();

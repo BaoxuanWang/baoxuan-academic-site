@@ -1,4 +1,5 @@
 window.BAOXUAN_JOURNALS = {
+  "Advances in Wind Engineering": { impactFactor: null, xinrui: null, wos: null, ei: true, source: "https://www.keaipublishing.com/en/journals/advances-in-wind-engineering/news/call-for-applications-2nd-early-career-editorial-board-of-advances-in-wind-engineering/", homepage: "https://www.keaipublishing.com/en/journals/advances-in-wind-engineering/", publisher: "KeAi", issn: "2950-6018", checkedDate: "2026-11-30" },
   "Aerospace Science and Technology": { impactFactor: 6.4, xinrui: "2", wos: "SCIE", ei: false, source: "https://www.sci365.cn/journals/aerospace-science-and-technology-12709638/", homepage: "https://www.sciencedirect.com/journal/aerospace-science-and-technology", publisher: "Elsevier" },
   "Applied Ocean Research": { impactFactor: 5.1, xinrui: "2", wos: "SCIE", ei: false, source: "https://www.sci365.cn/journals/applied-ocean-research-01411187/", homepage: "https://www.sciencedirect.com/journal/applied-ocean-research", publisher: "Elsevier" },
   "Cold Regions Science and Technology": { impactFactor: 4.9, xinrui: "3", wos: "SCIE", ei: false, source: "https://www.sci365.cn/journals/cold-regions-science-and-technology-0165232X/", homepage: "https://www.sciencedirect.com/journal/cold-regions-science-and-technology", publisher: "Elsevier" },
@@ -25,6 +26,7 @@ window.BAOXUAN_JOURNALS = {
   "Sustainable Energy Technologies and Assessments": { impactFactor: 7.4, xinrui: "2", wos: "SCIE", ei: false, source: "https://www.sci365.cn/journals/sustainable-energy-technologies-and-assessments-22131388/", homepage: "https://www.sciencedirect.com/journal/sustainable-energy-technologies-and-assessments", publisher: "Elsevier" },
   "Thin-Walled Structures": { impactFactor: 8.3, xinrui: "1", wos: "SCIE", ei: false, source: "https://www.sci365.cn/journals/thin-walled-structures-02638231/", homepage: "https://www.sciencedirect.com/journal/thin-walled-structures", publisher: "Elsevier" },
   "Transportation Geotechnics": { impactFactor: 6.2, xinrui: "2", wos: "SCIE", ei: false, source: "https://www.sci365.cn/journals/transportation-geotechnics-22143912/", homepage: "https://www.sciencedirect.com/journal/transportation-geotechnics", publisher: "Elsevier", cover: "./assets/journals/transportation-geotechnics.jpg" },
+  "Tunnelling and Underground Space Technology": { impactFactor: 8.7, xinrui: "1", wos: "SCIE", ei: false, source: "https://shop.elsevier.com/journals/tunnelling-and-underground-space-technology/0886-7798", homepage: "https://www.sciencedirect.com/journal/tunnelling-and-underground-space-technology", publisher: "Elsevier", issn: "0886-7798", eissn: "1878-4364", checkedDate: "2026-11-30" },
   "Wind Energy and Engineering Research": { impactFactor: null, xinrui: null, wos: null, ei: false, source: null, homepage: "https://www.sciencedirect.com/journal/wind-energy-and-engineering-research", publisher: "Elsevier" }
 };
 
@@ -34,6 +36,7 @@ Object.assign(window.BAOXUAN_JOURNALS, {
 });
 
 const BAOXUAN_JOURNAL_COVERS = {
+  "Advances in Wind Engineering": "advances-wind-engineering.jpg",
   "Aerospace Science and Technology": "aerospace-science-technology.jpeg",
   "Applied Ocean Research": "applied-ocean-research.jpeg",
   "Cold Regions Science and Technology": "cold-regions-science-technology.jpeg",
@@ -59,6 +62,7 @@ const BAOXUAN_JOURNAL_COVERS = {
   "Structures": "structures.jpeg",
   "Sustainable Energy Technologies and Assessments": "sustainable-energy-technologies-assessments.jpeg",
   "Thin-Walled Structures": "thin-walled-structures.jpeg",
+  "Tunnelling and Underground Space Technology": "tunnelling-underground-space-technology.jpg",
   "Wind Energy and Engineering Research": "wind-energy-engineering-research.jpeg"
 };
 
@@ -85,7 +89,8 @@ const BAOXUAN_LETPUB_NAMES = {
   "Structures": "STRUCTURES",
   "Sustainable Energy Technologies and Assessments": "SUSTAINABLE ENERGY TECHNOLOGIES AND ASSESSMENTS",
   "Thin-Walled Structures": "THIN-WALLED STRUCTURES",
-  "Transportation Geotechnics": "TRANSPORTATION GEOTECHNICS"
+  "Transportation Geotechnics": "TRANSPORTATION GEOTECHNICS",
+  "Tunnelling and Underground Space Technology": "TUNNELLING AND UNDERGROUND SPACE TECHNOLOGY"
 };
 
 for (const [name, file] of Object.entries(BAOXUAN_JOURNAL_COVERS)) {

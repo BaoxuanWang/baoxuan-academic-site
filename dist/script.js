@@ -10,7 +10,7 @@
   const dailySnapshot = window.BAOXUAN_ACADEMIC_SNAPSHOT || null;
   const xinruiSource = 'https://kjc.cdmc.edu.cn/module/download/downfile.jsp?classid=0&filename=77490d1d77c14c02936e1737479be025.xlsx';
   let language = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
-  let works = window.BAOXUAN_WORKS || [];
+  let works = [];
   let filter = 'all';
   let orcidLive = false;
   let citationState = dailySnapshot ? 'daily' : 'loading';
@@ -18,6 +18,12 @@
   let updatedAt = dailySnapshot?.generatedAt ? new Date(dailySnapshot.generatedAt) : null;
   const t = (zh, en) => language === 'zh' ? zh : en;
   const doiKey = (value) => String(value || '').replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '').trim().toLowerCase();
+  function withConfirmedWorks(items) {
+    const merged = new Map(items.map(work => [doiKey(work.doi), work]));
+    for (const work of window.BAOXUAN_CONFIRMED_WORKS || []) merged.set(doiKey(work.doi), { ...merged.get(doiKey(work.doi)), ...work });
+    return [...merged.values()].sort((a, b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title));
+  }
+  works = withConfirmedWorks(window.BAOXUAN_WORKS || []);
   const canonicalAuthorName = (value) => {
     const key = String(value || '').toLowerCase().replace(/[^a-z]/g, '');
     return ({ lianghuaxu: 'Xu Liang', yuehuachen: 'Yue Chen', haitaozhang: 'Hao Zhang' })[key] || value;
@@ -140,7 +146,7 @@
     const google = scholar.works?.[doi];
     const openalex = dailySnapshot?.works?.[doi];
     const chinese = cnki.works?.[doi];
-    return { doi, google, openalex, chinese };
+    return { doi, google, openalex: openalex?.total != null && Number.isFinite(Number(openalex.total)) ? openalex : null, chinese };
   }
 
   async function showCitationDetails(root, work, summary) {
@@ -227,6 +233,8 @@
         journalLink.href = journal.homepage; journalLink.target = '_blank'; journalLink.rel = 'noopener noreferrer';
         publicationMeta.append(journalLink);
       } else publicationMeta.append(document.createTextNode(work.journal || t('预印本', 'Preprint')));
+      if (work.volume) publicationMeta.append(document.createTextNode(` · ${t('卷', 'Vol.')} ${work.volume}`));
+      if (work.articleNumber) publicationMeta.append(document.createTextNode(` · ${t('文章号', 'Article')} ${work.articleNumber}`));
       publicationMeta.append(document.createTextNode(` · DOI: ${work.doi}`));
       body.append(heading);
       const authors = work.authors?.length ? work.authors : dailySnapshot?.works?.[doiKey(work.doi)]?.authors || [];
@@ -349,7 +357,7 @@
       }
       body.append(badges); item.append(body); return item;
     }));
-    const note = el('li', 'editorial-source-note', t('收录信息核验于 2026-11-14；点击标记查看依据。', 'Indexing checked on 2026-11-14; open a badge for its source.'));
+    const note = el('li', 'editorial-source-note', t('点击收录标记查看对应的期刊或数据库依据。', 'Open an indexing badge for the journal or database source.'));
     editorial.append(note);
     reviewer.replaceChildren(...service.reviewers.map((name) => el('li', '', name)));
   }
@@ -452,7 +460,7 @@
       const liveWorks = fromOrcid(await getJson('https://pub.orcid.org/v3.0/0000-0001-8802-6800/works'));
       if (!liveWorks.length) throw new Error('Empty ORCID list');
       const cached = new Map(works.map((work) => [doiKey(work.doi), work]));
-      works = liveWorks.map((work) => ({ ...cached.get(doiKey(work.doi)), ...work }));
+      works = withConfirmedWorks(liveWorks.map((work) => ({ ...cached.get(doiKey(work.doi)), ...work })));
       orcidLive = true; renderWorks(); renderStatus();
     } catch (error) { console.warn('ORCID refresh unavailable:', error); }
   }
@@ -490,7 +498,7 @@
       document.getElementById('citations-total').dataset.value = String(total);
       document.getElementById('citations-external').dataset.value = String(Math.max(0, total - self));
       const byDoi = new Map(matched.map((item) => [doiKey(item.doi), item]));
-      works = works.map((work) => {
+      works = withConfirmedWorks(works.map((work) => {
         const item = byDoi.get(doiKey(work.doi));
         if (!item) return work;
         const authorships = item.authorships || [];
@@ -501,7 +509,7 @@
           authors: authorships.map((entry) => canonicalAuthorName(entry.author?.display_name)).filter(Boolean),
           firstAuthor: first?.author?.orcid === orcid || firstName === 'baoxuanwang' || firstName === 'wangbaoxuan'
         };
-      });
+      }));
       coverage = `${matched.length}/${dois.length}`;
       updatedAt = new Date(); citationState = 'live';
     } catch (error) { citationState = dailySnapshot ? 'daily' : 'error'; console.warn('OpenAlex refresh unavailable:', error); }

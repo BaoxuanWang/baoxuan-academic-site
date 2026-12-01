@@ -24,5 +24,6 @@ window.BAOXUAN_QUARTILES = {
   'Structures': { cas: 2, jcr: 1, category: '工程技术' },
   'Sustainable Energy Technologies and Assessments': { cas: 2, jcr: 2, category: '工程技术' },
   'Thin-Walled Structures': { cas: 2, jcr: 1, category: '工程技术' },
-  'Transportation Geotechnics': { cas: 2, jcr: 1, category: '工程技术' }
+  'Transportation Geotechnics': { cas: 2, jcr: 1, category: '工程技术' },
+  'Tunnelling and Underground Space Technology': { cas: 1, jcr: 1, category: '工程技术', casSource: 'https://www.sci365.cn/journals/tunnelling-and-underground-space-technology-08867798/', jcrSource: 'https://scholar.pusan.ac.kr/journals/18429/' }
 };
