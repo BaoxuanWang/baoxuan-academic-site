@@ -3,7 +3,6 @@
   const button = document.getElementById('language-switch');
   const journals = window.BAOXUAN_JOURNALS || {};
   const quartiles = window.BAOXUAN_QUARTILES || {};
-  const scholar = window.BAOXUAN_SCHOLAR || {};
   const cnki = window.BAOXUAN_CNKI_CITATIONS || { works: {} };
   const service = window.BAOXUAN_SERVICE || { editorial: [], reviewers: [] };
   const conferenceData = window.BAOXUAN_CONFERENCES || { generatedAt: null, items: [] };
@@ -88,15 +87,6 @@
     return logo;
   }
 
-  function renderScholar() {
-    const has = (value) => value != null && Number.isFinite(Number(value)) && Number(value) >= 0;
-    document.getElementById('scholar-citations-total').textContent = has(scholar.citations) ? number(scholar.citations) : '—';
-    document.getElementById('scholar-citations-external').textContent = has(scholar.external) ? number(scholar.external) : '—';
-    const date = scholar.updated || t('待录入', 'Pending');
-    document.getElementById('scholar-updated').textContent = has(scholar.citations) ? date : t('待录入', 'Pending');
-    document.getElementById('scholar-external-updated').textContent = has(scholar.external) ? date : t('待录入', 'Pending');
-  }
-
   function fromOrcid(data) {
     if (!Array.isArray(data.group)) throw new Error('Invalid ORCID response');
     const unique = new Map();
@@ -157,10 +147,9 @@
 
   function citationSummary(work) {
     const doi = doiKey(work.doi);
-    const google = scholar.works?.[doi];
     const openalex = dailySnapshot?.works?.[doi];
     const chinese = cnki.works?.[doi];
-    return { doi, google, openalex: openalex?.total != null && Number.isFinite(Number(openalex.total)) ? openalex : null, chinese };
+    return { doi, openalex: openalex?.total != null && Number.isFinite(Number(openalex.total)) ? openalex : null, chinese };
   }
 
   async function showCitationDetails(root, work, summary) {
@@ -169,10 +158,6 @@
     const fragment = document.createDocumentFragment();
     const header = el('div', 'citation-detail-head');
     header.append(el('strong', '', t('施引文献详情', 'Citing documents')));
-    if (summary.google?.citedByUrl) {
-      const link = el('a', '', 'Google Scholar ↗');
-      link.href = summary.google.citedByUrl; link.target = '_blank'; link.rel = 'noopener noreferrer'; header.append(link);
-    }
     fragment.append(header);
     const openalexSection = el('section', 'citation-source');
     openalexSection.append(el('h4', '', 'OpenAlex'));
@@ -288,13 +273,12 @@
       }
       if (work.type !== 'preprint') facts.append(el('span', 'fact-badge fact-pending', t('单篇 SCI/EI 待核验', 'Article SCI/EI unverified')));
       const citations = citationSummary(work);
-      if (citations.google && Number.isFinite(Number(citations.google.total))) facts.append(el('span', 'fact-badge fact-citation', `Google Scholar ${t('总引用', 'total')} ${number(citations.google.total)}`));
-      else if (citations.openalex) facts.append(el('span', 'fact-badge fact-citation', `OpenAlex ${t('总引用', 'total')} ${number(citations.openalex.total)} · ${t('备用', 'fallback')}`));
+      if (citations.openalex) facts.append(el('span', 'fact-badge fact-citation', `OpenAlex ${t('总引用', 'total')} ${number(citations.openalex.total)}`));
       if (citations.openalex) facts.append(el('span', 'fact-badge fact-citation', `OpenAlex ${t('他引', 'external')} ${number(citations.openalex.external)}`));
       if (citations.chinese && Number.isFinite(Number(citations.chinese.total))) facts.append(el('span', 'fact-badge fact-cnki', `CNKI ${t('中文施引', 'Chinese citing')} ${number(citations.chinese.total)}`));
       else facts.append(el('span', 'fact-badge fact-pending', `CNKI ${t('待导入', 'pending')}`));
       if (facts.childNodes.length) body.append(facts);
-      if (citations.openalex || citations.google || citations.chinese) {
+      if (citations.openalex || citations.chinese) {
         const detailButton = el('button', 'citation-detail-button', t('查看施引文献详情', 'View citing documents'));
         detailButton.type = 'button'; detailButton.setAttribute('aria-expanded', 'false');
         const detail = el('div', 'citation-detail'); detail.hidden = true;
@@ -456,7 +440,6 @@
     document.getElementById('works-search').placeholder = t('搜索标题、期刊或 DOI', 'Search title, journal or DOI');
     document.getElementById('citations-total').textContent = document.getElementById('citations-total').dataset.value ? number(document.getElementById('citations-total').dataset.value) : '—';
     document.getElementById('citations-external').textContent = document.getElementById('citations-external').dataset.value ? number(document.getElementById('citations-external').dataset.value) : '—';
-    renderScholar();
     renderWorks(); renderConferences(); renderService(); renderReviewerMetrics(); renderStatus();
     document.dispatchEvent(new CustomEvent('site:language', { detail: { language } }));
   }

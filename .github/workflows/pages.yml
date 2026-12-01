@@ -27,10 +27,6 @@ jobs:
         uses: actions/checkout@v4
       - name: Refresh daily publications and citations
         run: node scripts/update-academic-data.mjs
-      - name: Refresh Google Scholar when configured
-        env:
-          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        run: node scripts/update-scholar-data.mjs
       - name: Refresh daily gold history
         run: node scripts/update-gold-history.mjs
       - name: Refresh conference dates and deadlines

@@ -450,7 +450,7 @@ window.BAOXUAN_FUNDING={
       "windowNoteEn": "Deadline 24 December 2026; no time of day or separate paper/electronic deadline is specified. Submit the 2026 application and electronic version; confirm material and delivery requirements with the lab.",
       "eligibilityZh": "面向湖南兴蓝风电有限公司、湘潭电机股份有限公司、湖南大学三家依托单位以外的相关研究人员；原则上须博士学位或高级及以上职称，特殊情况由实验室主任审定。",
       "eligibilityEn": "For relevant researchers outside the three host institutions: Hunan Xinglan Wind Power, Xiangtan Electric Manufacturing and Hunan University. Normally a PhD or senior professional title is required; exceptions need lab-director approval.",
-      "prepareZh": "可对接大型风机关键材料与核心部件、仿真设计与试验验证、参数测量、健康预测及灾害环境适应性。2026指南规定获批后由实验室指定固定合作人，申请书无需填写；成果共享、署名和资助标注须按协议执行。本通知未明确与其他基金互斥或限项，不作自行推定。",
+      "prepareZh": "可对接大型风力机关键材料与核心部件、仿真设计与试验验证、参数测量、健康预测及灾害环境适应性。2026指南规定获批后由实验室指定固定合作人，申请书无需填写；成果共享、署名和资助标注须按协议执行。本通知未明确与其他基金互斥或限项，不作自行推定。",
       "prepareEn": "Relevant topics include key materials/components, simulation and experimental validation, parameter measurement, health prediction and severe-environment adaptation. In the 2026 call the lab assigns its permanent collaborator after an award; applicants need not fill this person in. Confirm output sharing, authorship and funding acknowledgements in the agreement. The call does not specify cross-fund exclusions or application limits.",
       "sourceKeys": [
         "offshoreWind2026",

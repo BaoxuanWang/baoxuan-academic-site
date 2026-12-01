@@ -134,7 +134,7 @@ window.BAOXUAN_CONFERENCES={
       "acronym": "WESC 2027",
       "nameZh": "风能科学大会",
       "nameEn": "Wind Energy Science Conference",
-      "topicZh": "风能科学、风机气动与结构、浮式风电",
+      "topicZh": "风能科学、风力机气动与结构、浮式风电",
       "topicEn": "Wind science, turbine aerodynamics and structures, floating wind",
       "dateStart": "2027-06-29",
       "dateEnd": "2027-07-02",
@@ -163,4 +163,3 @@ window.BAOXUAN_CONFERENCES={
     }
   ]
 };
-

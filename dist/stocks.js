@@ -1,8 +1,8 @@
 (function () {
   const stocks = [
-    { code: '002202', secid: '0.002202', name: '金风科技', en: 'Goldwind', sector: '整机', sectorEn: 'Turbines', reason: '海上与漂浮式风机整机', reasonEn: 'Offshore and floating wind turbines', report: 'https://www.goldwind.com/cn/' },
-    { code: '601615', secid: '1.601615', name: '明阳智能', en: 'Mingyang Smart Energy', sector: '整机', sectorEn: 'Turbines', reason: '大容量海上风机研发制造', reasonEn: 'Large offshore turbine development', report: 'https://www.myse.com.cn/' },
-    { code: '300772', secid: '0.300772', name: '运达股份', en: 'Windey Energy', sector: '整机', sectorEn: 'Turbines', reason: '风机整机与新能源服务', reasonEn: 'Wind turbines and renewable services', report: 'https://www.chinawindey.com/' },
+    { code: '002202', secid: '0.002202', name: '金风科技', en: 'Goldwind', sector: '整机', sectorEn: 'Turbines', reason: '海上与漂浮式风力机整机', reasonEn: 'Offshore and floating wind turbines', report: 'https://www.goldwind.com/cn/' },
+    { code: '601615', secid: '1.601615', name: '明阳智能', en: 'Mingyang Smart Energy', sector: '整机', sectorEn: 'Turbines', reason: '大容量海上风力机研发制造', reasonEn: 'Large offshore turbine development', report: 'https://www.myse.com.cn/' },
+    { code: '300772', secid: '0.300772', name: '运达股份', en: 'Windey Energy', sector: '整机', sectorEn: 'Turbines', reason: '风力机整机与新能源服务', reasonEn: 'Wind turbines and renewable services', report: 'https://www.chinawindey.com/' },
     { code: '688660', secid: '1.688660', name: '电气风电', en: 'Shanghai Electric Wind Power', sector: '整机', sectorEn: 'Turbines', reason: '海上风电整机与运维', reasonEn: 'Offshore turbines and services', report: 'https://www.sewpg.com/' },
     { code: '002080', secid: '0.002080', name: '中材科技', en: 'Sinoma Science & Technology', sector: '叶片材料', sectorEn: 'Blades', reason: '风电叶片与复合材料', reasonEn: 'Wind blades and composites', report: 'https://www.sinomatech.com/' },
     { code: '600458', secid: '1.600458', name: '时代新材', en: 'Times New Material', sector: '叶片材料', sectorEn: 'Blades', reason: '风电叶片与高分子材料', reasonEn: 'Wind blades and polymer materials', report: 'https://www.crrcgc.cc/sdxc' },
