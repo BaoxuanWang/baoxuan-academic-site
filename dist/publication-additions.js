@@ -1,6 +1,18 @@
 /* Owner-confirmed publications. Metadata follows publisher records and Crossref deposits. */
 window.BAOXUAN_CONFIRMED_WORKS=[
   {
+    "title": "Influence mechanism of spanwise forces on the structural verification of offshore wind turbine blades under large deflections",
+    "year": "2027",
+    "type": "journal-article",
+    "doi": "10.1016/j.oceaneng.2026.129856",
+    "journal": "Ocean Engineering",
+    "url": "https://doi.org/10.1016/j.oceaneng.2026.129856",
+    "volume": "375",
+    "articleNumber": "129856",
+    "authors": ["Baoxuan Wang", "Xu Liang", "Lizhong Wang", "Liufeng Hao", "Congying Li", "Chao Wang", "Kai Hou", "Fangchao Wang"],
+    "firstAuthor": true
+  },
+  {
     "title": "Strongly coupled co-simulation framework for integrated offshore wind turbine analysis with high-fidelity soil-structure interaction",
     "year": "2027",
     "type": "journal-article",

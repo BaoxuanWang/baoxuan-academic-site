@@ -201,6 +201,7 @@
     root.replaceChildren(fragment);
   }
 
+  const references = window.createReferenceExporter(t);
   function renderWorks() {
     const query = document.getElementById('works-search').value.trim().toLowerCase();
     const visible = works.filter((work) => {
@@ -209,6 +210,7 @@
       return matchesFilter && (!query || `${work.title} ${work.journal} ${work.doi} ${work.year}`.toLowerCase().includes(query));
     });
     const list = document.getElementById('publication-list');
+    references.update(works, visible);
     const fragment = document.createDocumentFragment();
     const labels = { 'journal-article': t('期刊论文', 'Article'), 'conference-paper': t('会议论文', 'Conference'), preprint: t('预印本', 'Preprint') };
     for (const work of visible) {
@@ -289,6 +291,7 @@
         });
         body.append(detailButton, detail);
       }
+      body.append(references.row(work));
       article.append(body); fragment.append(article);
     }
     if (!visible.length) fragment.append(el('p', 'publication-empty', t('没有匹配的成果。', 'No matching works.')));

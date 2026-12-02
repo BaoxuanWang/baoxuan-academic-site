@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#113847" />
     <meta name="description" content="Baoxuan Wang's research in offshore wind energy, composite structures and marine engineering. 海上风能、复合材料结构与海洋工程研究。" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css?v=20261201-research" />
+    <link rel="stylesheet" href="./styles.css?v=20261202-references" />
     <title>Baoxuan Wang | Research</title>
   </head>
   <body>
@@ -137,6 +137,18 @@
             </div>
             <div class="list-meta"><span id="works-visible-count"></span><span id="works-count" hidden>—</span><a href="https://orcid.org/0000-0001-8802-6800" target="_blank" rel="noopener noreferrer">ORCID ↗</a></div>
             <p class="bibliometrics-note" data-zh="期刊指标：2025 JCR 影响因子及最优学科分位、2025 中科院大类分区、2026 新锐分区。SCIE/EI 表示期刊覆盖范围；ORCID 提供 DOI 与部分 Scopus EID，但不足以证明单篇 SCI/EI 检索入库，因此逐篇状态待核验。" data-en="Journal metrics: 2025 JCR impact factor and best category quartile, 2025 CAS major-category ranking, and 2026 XinRui ranking. SCIE/EI indicates journal coverage. ORCID DOIs and some Scopus EIDs do not verify article-level SCI/EI indexing, which remains unverified.">期刊指标：2025 JCR 影响因子及最优学科分位、2025 中科院大类分区、2026 新锐分区。SCIE/EI 表示期刊覆盖范围；ORCID 提供 DOI 与部分 Scopus EID，但不足以证明单篇 SCI/EI 检索入库，因此逐篇状态待核验。</p>
+            <div class="reference-tools">
+              <label><span data-zh="引用格式" data-en="Citation format">引用格式</span>
+                <select id="ref-format"><option value="numbered" data-zh="顺序编码（TXT）" data-en="Numbered (TXT)">顺序编码（TXT）</option><option value="year" data-zh="作者–年份（TXT）" data-en="Author–year (TXT)">作者–年份（TXT）</option><option value="bib">BibTeX (.bib)</option><option value="ris">RIS (.ris)</option></select>
+              </label>
+              <label><input type="checkbox" id="ref-visible"> <span data-zh="全选当前结果" data-en="Select all results">全选当前结果</span></label>
+              <span id="ref-count"></span>
+              <button id="ref-copy" type="button" data-zh="复制所选" data-en="Copy selected">复制所选</button>
+              <button id="ref-download" type="button" data-zh="下载所选" data-en="Download selected">下载所选</button>
+              <button id="ref-clear" type="button" data-zh="清空选择" data-en="Clear selection">清空选择</button>
+              <span role="status" id="ref-status"></span>
+            </div>
+            <dialog id="ref-manual"><textarea readonly aria-label="References"></textarea><form method="dialog"><button data-zh="关闭" data-en="Close">关闭</button></form></dialog>
             <div class="publication-list" id="publication-list" aria-live="polite"></div>
           </section>
 
@@ -286,14 +298,16 @@
         </footer>
       </div>
     </div>
-    <script src="./works.js?v=20261201-1"></script>
-    <script src="./publication-additions.js?v=20261201-1"></script>
+    <script src="./works.js?v=20261202-1"></script>
+    <script src="./publication-additions.js?v=20261202-1"></script>
     <script src="./journals.js?v=20261201-1"></script>
     <script src="./quartiles.js?v=20261201-1"></script>
     <script src="./cnki.js"></script>
     <script src="./service.js?v=20261130-1"></script>
     <script src="./conferences.js?v=20261201-research"></script>
-    <script src="./script.js?v=20261201-3"></script>
+    <script src="./reference-data.js"></script>
+    <script src="./references.js"></script>
+    <script src="./script.js?v=20261202-references"></script>
     <script src="./submissions.js?v=20261201-research"></script>
     <script src="./submissions-ui.js?v=20261130-1"></script>
     <script src="./funding-data.js?v=20261201-research"></script>

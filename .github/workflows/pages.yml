@@ -27,6 +27,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Refresh daily publications and citations
         run: node scripts/update-academic-data.mjs
+      - name: Complete reference export metadata
+        run: node scripts/update-reference-data.mjs
       - name: Refresh daily gold history
         run: node scripts/update-gold-history.mjs
       - name: Refresh conference dates and deadlines
